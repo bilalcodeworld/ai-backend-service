@@ -1,0 +1,47 @@
+{
+    "info": {
+        "name": "AI Backend Service with BullMQ",
+        "description": "API collection for an asynchronous LLM processing architecture.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:3000",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "Health Check",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/health"
+            }
+        },
+        {
+            "name": "Submit AI Job (Async Queue)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"prompt\": \"Write a short poem about building asynchronous infrastructure with Node.js and Redis.\"\n}"
+                },
+                "url": "{{baseUrl}}/api/jobs"
+            }
+        },
+        {
+            "name": "Poll Job Status",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/jobs/YOUR_JOB_ID_HERE"
+            }
+        }
+    ]
+}
